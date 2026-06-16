@@ -1,0 +1,15 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+
+local tool = character:FindFirstChildOfClass("Tool")
+
+if tool then
+    local fakeTool = tool:Clone()
+    fakeTool.Parent = workspace
+
+    local handle = fakeTool:FindFirstChild("Handle")
+    if handle then
+        handle.CFrame = character.HumanoidRootPart.CFrame * CFrame.new(3, 0, 0)
+        handle.Anchored = true
+    end
+end
